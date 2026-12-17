@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Add a Book{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">CATALOG / NEW ENTRY</span>
+        <h1>Add a new book</h1>
+        <p>Enter the book details to add it to your library catalog.</p>
+    </div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('view_books') }}">Back to catalog</a>
+</div>
+
+<div class="form-card">
+    {% if error %}
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
+    {% endif %}
+    <form method="POST" action="{{ url_for('add_book') }}">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="title">Book title <span class="required">*</span></label>
+                <input class="form-control" id="title" name="title" type="text"
+                       maxlength="150" value="{{ request.form.get('title', '') }}"
+                       placeholder="e.g. The Alchemist" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="author">Author <span class="required">*</span></label>
+                <input class="form-control" id="author" name="author" type="text"
+                       maxlength="150" value="{{ request.form.get('author', '') }}"
+                       placeholder="e.g. Paulo Coelho" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="isbn">ISBN <span class="optional">(optional)</span></label>
+                <input class="form-control" id="isbn" name="isbn" type="text"
+                       maxlength="32" value="{{ request.form.get('isbn', '') }}"
+                       placeholder="e.g. 9780061122415">
+                <div class="form-hint">ISBN numbers must be unique when provided.</div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="category">Category</label>
+                <input class="form-control" id="category" name="category" type="text"
+                       maxlength="80" list="category-options"
+                       value="{{ request.form.get('category', '') }}"
+                       placeholder="e.g. Fiction">
+                <datalist id="category-options">
+                    {% for category in categories %}
+                    <option value="{{ category.name }}">
+                    {% endfor %}
+                </datalist>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="quantity">Copies in library <span class="required">*</span></label>
+                <input class="form-control" id="quantity" name="quantity" type="number"
+                       min="0" step="1" value="{{ request.form.get('quantity', '1') }}" required>
+                <div class="form-hint">Use 0 for a title that is currently out of stock.</div>
+            </div>
+        </div>
+        <div class="form-actions">
+            <a class="btn btn-light" href="{{ url_for('view_books') }}">Cancel</a>
+            <button class="btn btn-primary px-4" type="submit">Save book</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

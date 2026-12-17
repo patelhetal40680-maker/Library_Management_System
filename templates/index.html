@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="welcome-panel">
+    <div>
+        <span class="eyebrow">WELCOME TO YOUR LIBRARY</span>
+        <h1>A calmer way to manage your collection.</h1>
+        <p>Keep your book catalog organized and find the right title in seconds.</p>
+        <div class="welcome-actions">
+            <a class="btn btn-primary" href="{{ url_for('add_book') }}">Add a book</a>
+            <a class="btn btn-outline-light" href="{{ url_for('view_books') }}">Browse catalog</a>
+        </div>
+    </div>
+    <div class="welcome-decoration" aria-hidden="true">BOOKS<br>OPEN<br>WORLDS</div>
+</section>
+
+<div class="section-title">
+    <div>
+        <span class="eyebrow">AT A GLANCE</span>
+        <h2>Catalog overview</h2>
+    </div>
+    <a class="text-link" href="{{ url_for('view_books') }}">See all books &rarr;</a>
+</div>
+<div class="stats-grid">
+    <article class="stat-card">
+        <span class="stat-label">BOOK TITLES</span>
+        <strong>{{ stats.titles }}</strong>
+        <span class="stat-note">Unique titles in your catalog</span>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">COPIES IN STOCK</span>
+        <strong>{{ stats.copies }}</strong>
+        <span class="stat-note">Total physical copies</span>
+    </article>
+    <article class="stat-card">
+        <span class="stat-label">CATEGORIES</span>
+        <strong>{{ stats.categories }}</strong>
+        <span class="stat-note">Categories in use</span>
+    </article>
+</div>
+{% endblock %}

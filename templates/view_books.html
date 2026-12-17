@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Book Catalog{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">YOUR COLLECTION</span>
+        <h1>Book catalog</h1>
+        <p>Search and check the current stock of your books.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('add_book') }}">+ Add a book</a>
+</div>
+
+<section class="catalog-card">
+    <form class="catalog-filters" method="GET" action="{{ url_for('view_books') }}">
+        <div class="search-wrap">
+            <label class="visually-hidden" for="q">Search books</label>
+            <input class="form-control" id="q" name="q" type="search" value="{{ search }}"
+                   placeholder="Search title, author or ISBN">
+        </div>
+        <div class="filter-wrap">
+            <label class="visually-hidden" for="availability">Availability</label>
+            <select class="form-select" id="availability" name="availability">
+                <option value="" {% if not availability %}selected{% endif %}>All stock</option>
+                <option value="available" {% if availability == 'available' %}selected{% endif %}>Available</option>
+                <option value="out" {% if availability == 'out' %}selected{% endif %}>Out of stock</option>
+            </select>
+        </div>
+        <button class="btn btn-dark" type="submit">Search</button>
+        {% if search or availability %}
+        <a class="clear-link" href="{{ url_for('view_books') }}">Clear</a>
+        {% endif %}
+    </form>
+
+    <div class="table-responsive">
+        <table class="table catalog-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">BOOK</th>
+                    <th scope="col">AUTHOR</th>
+                    <th scope="col">ISBN</th>
+                    <th scope="col">CATEGORY</th>
+                    <th scope="col">COPIES</th>
+                    <th scope="col">STATUS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td class="book-title">{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.isbn or '-' }}</td>
+                    <td>{{ book.category or 'Uncategorized' }}</td>
+                    <td>{{ book.quantity }}</td>
+                    <td>
+                        {% if book.quantity > 0 %}
+                        <span class="status-badge status-available">Available</span>
+                        {% else %}
+                        <span class="status-badge status-out">Out of stock</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-state">
+                            <strong>{% if search or availability %}No matching books{% else %}Your catalog is empty{% endif %}</strong>
+                            <p>{% if search or availability %}Try another search or clear the filters.{% else %}Add your first book to start building the collection.{% endif %}</p>
+                            {% if not search and not availability %}
+                            <a class="btn btn-primary btn-sm" href="{{ url_for('add_book') }}">Add your first book</a>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="catalog-footer">Showing {{ books|length }} book{{ '' if books|length == 1 else 's' }}</div>
+</section>
+{% endblock %}
